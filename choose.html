@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>無罩駕駛 - 鼻子選擇</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/choose_style.css" />
+  </head>
+  <body>
+    <!--logo-->
+    <a href="#" class="logo" aria-label="回首頁">
+      <img src="./img/無罩駕駛LOGO.png" alt="Logo" />
+    </a>
+    <!--main_copy_text-->
+    <p class="main_copy_text">請選擇你的鼻子並且做一位不戴口罩的王八蛋</p>
+    <!-- 輪播開始 -->
+    <div class="carousel-stage" id="myCarousel">
+      <div class="carousel-track">
+        <div
+          class="slide-item"
+          data-nose="./img/01_nose.png"
+          data-next-img="./img/01_nose_top.png"
+        >
+          <img src="./img/01_nose.png" alt="鼻子 1" />
+        </div>
+        <div
+          class="slide-item"
+          data-nose="./img/02_glasses.png"
+          data-next-img="./img/02_glasses_top.png"
+        >
+          <img src="./img/02_glasses.png" alt="鼻子 2" />
+        </div>
+        <div
+          class="slide-item"
+          data-nose="./img/03_blood_top.png"
+          data-next-img="./img/03_blood_top.png"
+        >
+          <img src="./img/03_blood.png" alt="鼻子 3" />
+        </div>
+        <div
+          class="slide-item"
+          data-nose="./img/04_bubble_top.png"
+          data-next-img="./img/04_bubble_top.png"
+        >
+          <img src="./img/04_bubble.png" alt="鼻子 4" />
+        </div>
+        <div
+          class="slide-item"
+          data-nose="./img/05_nosehair_top.png"
+          data-next-img="./img/05_nosehair_top.png"
+        >
+          <img src="./img/05_nosehair.png" alt="鼻子 5" />
+        </div>
+        <div
+          class="slide-item"
+          data-nose="./img/06_pimples_top.png"
+          data-next-img="./img/06_pimples_top.png"
+        >
+          <img src="./img/06_pimples.png" alt="鼻子 6" />
+        </div>
+        <div
+          class="slide-item"
+          data-nose="./img/07_huong.png"
+          data-next-img="./img/07_huong_top.png"
+        >
+          <img src="./img/07_huong.png" alt="鼻子 7" />
+        </div>
+        <div
+          class="slide-item"
+          data-nose="./img/08_david.png"
+          data-next-img="./img/08_david_top.png"
+        >
+          <img src="./img/08_david.png" alt="鼻子 8" />
+        </div>
+        <div
+          class="slide-item"
+          data-nose="./img/09_elephant.png"
+          data-next-img="./img/09_elephant_top.png"
+        >
+          <img src="./img/09_elephant.png" alt="鼻子 9" />
+        </div>
+        <div
+          class="slide-item"
+          data-nose="./img/10_clown.png"
+          data-next-img="./img/10_clown_top.png"
+        >
+          <img src="./img/10_clown.png" alt="鼻子 10" />
+        </div>
+        <div
+          class="slide-item"
+          data-nose="./img/11_nono.png"
+          data-next-img="./img/11_nono_top.png"
+        >
+          <img src="./img/11_nono.png" alt="鼻子 11" />
+        </div>
+      </div>
+
+      <!-- 左按鈕（底部圓形 + 箭頭） -->
+      <button
+        type="button"
+        class="nav-btn prev-btn"
+        id="prevBtn"
+        aria-label="上一張"
+      >
+        <span class="arrow-icon left"></span>
+      </button>
+
+      <!-- 右按鈕（底部圓形 + 箭頭） -->
+      <button
+        type="button"
+        class="nav-btn next-btn"
+        id="nextBtn"
+        aria-label="下一張"
+      >
+        <span class="arrow-icon right"></span>
+      </button>
+    </div>
+    <!-- 輪播結束 -->
+    <button type="button" class="btn_parimary" id="confirmBtn">
+      Take off your mask
+    </button>
+
+    <script src="./js/choose.js"></script>
+  </body>
+</html>

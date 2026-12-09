@@ -1,0 +1,57 @@
+html,
+body,
+button,
+input,
+textarea,
+select {
+  font-family: "Noto Serif TC", "Noto Serif", serif;
+}
+
+/* 如果你之前有在個別區塊寫死 font-family: monospace; 並想直接全部覆蓋，可以用這行： */
+* {
+  font-family: "Noto Serif TC", "Noto Serif", serif !important;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #000000;
+  overflow-x: hidden;
+}
+.main_copy_text {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  line-height: 36px;
+  margin: 0;
+  padding: 0 16px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 20px;
+  color: #bcff00;
+  white-space: nowrap;
+  z-index: 50;
+}
+
+/* 打字機閃爍游標（只負責游標本身 ） */
+.main_copy_text::after {
+  content: "|";
+  display: inline-block;
+  margin-left: 4px;
+  color: #bcff00;
+  animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}

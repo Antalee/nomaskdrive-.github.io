@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Start Page</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="start-page" data-page="start">
+    <main class="start-screen">
+      <!-- 將你的影片放進 assets，並命名為 start-background.mp4 -->
+      <video
+        class="start-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+      >
+        <source
+          src="./assets/Slime_flowing_on_black_background_0810b633.mp4"
+          type="video/mp4"
+        />
+      </video>
+
+      <div class="video-shade" aria-hidden="true"></div>
+      <div class="glitch-overlay" aria-hidden="true"></div>
+
+      <section class="start-content">
+        <!-- 將你的標準字圖片放進 assets，並命名為 logo.png -->
+        <img
+          class="start-logo"
+          src="./assets/無罩駕駛LOGO.png"
+          alt="Logo"
+          onerror="this.style.display = 'none'"
+        />
+
+        <p class="start-caption">Click anywhere to continue</p>
+        <a class="glow-button" href="./choose.html">START</a>
+      </section>
+    </main>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>

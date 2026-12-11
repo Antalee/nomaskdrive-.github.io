@@ -54,3 +54,27 @@
     triggerGlitch();
   });
 })();
+const copyElement = document.querySelector(".start-caption");
+
+function runTypewriter(element, typingSpeed = 90) {
+  if (!element) return;
+
+  // 讀取 HTML 寫好的文字//
+  const fullText = element.textContent.trim();
+  element.textContent = "";
+
+  let index = 0;
+
+  function step() {
+    if (index < fullText.length) {
+      element.textContent += fullText.charAt(index);
+      index++;
+      setTimeout(step, typingSpeed);
+    }
+  }
+
+  step();
+}
+
+//速度控制//
+runTypewriter(copyElement, 200);

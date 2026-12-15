@@ -304,6 +304,8 @@ const coughList = [
   new Audio("./audio/cough_02.mp3"),
   new Audio("./audio/cough_03.mp3"),
   new Audio("./audio/cough_04.mp3"),
+  new Audio("./audio/sneeze_01.mp3"),
+  new Audio("./audio/sneeze_02.mp3"),
 ];
 
 coughList.forEach((audio) => {

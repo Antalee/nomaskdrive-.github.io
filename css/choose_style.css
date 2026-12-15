@@ -88,50 +88,103 @@ body {
   height: 100%;
 }
 
-/* 每張圖片的基礎大小 */
+/* 輪播軌道：維持原本定位方式 */
+.carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================
+   每張鼻子的固定圖片框
+========================= */
+
 .slide-item {
+  box-sizing: border-box;
+
+  /* 固定圖片框尺寸 */
+  width: 625px;
+  height: 625px;
+
+  /* 絕對定位，避免影響輪播計算 */
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 440px;
+
+  /* 圖片框內部置中 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* 預設隱藏 */
   opacity: 0;
   pointer-events: none;
+
+  /* 原本輪播縮放效果 */
   transform: translate(-50%, -50%) scale(0.5);
+
   transition:
     transform 0.4s ease,
     opacity 0.4s ease,
     filter 0.4s ease;
+
   z-index: 1;
 }
 
+/* =========================
+   鼻子圖片限制
+========================= */
+
 .slide-item img {
   display: block;
+
   width: 100%;
-  height: auto;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
   object-fit: contain;
+  object-position: center center;
+
   user-select: none;
 }
 
-/* 中間目前圖片 */
+/* =========================
+   中間目前選擇的圖片
+========================= */
+
 .slide-item.is-active {
   opacity: 1;
   pointer-events: auto;
-  transform: translate(-50%, -50%) scale(1.25);
+
+  transform: translate(-50%, -50%) scale(1);
+
   z-index: 10;
 }
 
-/* 上一張（左側縮小，60%透明0.4） */
+/* =========================
+   左側上一張
+========================= */
+
 .slide-item.is-prev {
   opacity: 0.4;
-  transform: translate(calc(-50% - 320px), -50%) scale(0.75);
+
+  transform: translate(calc(-50% - 450px), -50%) scale(0.55);
+
   filter: brightness(0.8);
   z-index: 5;
 }
 
-/* 下一張（右側縮小，60%透明0.4） */
+/* =========================
+   右側下一張
+========================= */
+
 .slide-item.is-next {
   opacity: 0.4;
-  transform: translate(calc(-50% + 320px), -50%) scale(0.75);
+
+  transform: translate(calc(-50% + 450px), -50%) scale(0.55);
+
   filter: brightness(0.8);
   z-index: 5;
 }

@@ -1,4 +1,23 @@
+/* =========================================================
+   無罩駕駛｜完整樣式
+========================================================= */
+
+:root {
+  --slime: #bcff00;
+  --slime-light: #e2ff6e;
+  --slime-dark: #789f00;
+  --black: #000000;
+}
+
 html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Noto Serif TC", "Noto Serif", serif;
+}
+
 body,
 button,
 input,
@@ -7,26 +26,249 @@ textarea {
   font-family: "Noto Serif TC", "Noto Serif", serif;
 }
 
+* {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------
+   1. Google Street View 遊戲舞台
+--------------------------------------------------------- */
+#gameStage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: center;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+/* ---------------------------------------------------------
+   1-1. Street View 前進時：低飽和 TV 雪花故障
+--------------------------------------------------------- */
+#forwardTvGlitchLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background: rgba(5, 7, 5, 0.035);
+}
+
+#forwardTvGlitchLayer.is-active {
+  visibility: visible;
+  animation: forward-tv-layer-flash 0.52s steps(2, end) both;
+}
+
+#forwardTvStaticCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.38;
+  filter: grayscale(0.72) saturate(0.2) brightness(0.88);
+  image-rendering: pixelated;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+#forwardTvGlitchLayer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.26) 0px,
+    rgba(0, 0, 0, 0.26) 1px,
+    rgba(65, 72, 62, 0.08) 1px,
+    rgba(65, 72, 62, 0.08) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  opacity: 0.48;
+  animation: forward-tv-scanline-roll 0.24s linear infinite;
+  pointer-events: none;
+}
+
+#forwardTvGlitchLayer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 8px,
+      rgba(110, 120, 105, 0.12) 8px,
+      rgba(110, 120, 105, 0.12) 10px,
+      transparent 10px,
+      transparent 15px
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0 18%,
+      rgba(150, 160, 145, 0.09) 18.2% 18.7%,
+      transparent 19% 70%,
+      rgba(120, 130, 115, 0.08) 70.2% 70.7%,
+      transparent 71%
+    );
+  opacity: 0.5;
+  mix-blend-mode: screen;
+  animation: forward-tv-signal-jump 0.18s steps(2, end) infinite;
+  pointer-events: none;
+}
+
+#gameStage.is-forward-tv-glitch #map {
+  animation: forward-tv-distort 0.42s steps(2, end) both;
+}
+
+@keyframes forward-tv-layer-flash {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  38% {
+    opacity: 0.78;
+  }
+  66% {
+    opacity: 0.58;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes forward-tv-scanline-roll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes forward-tv-signal-jump {
+  0% {
+    transform: translate3d(-1px, 0, 0);
+    opacity: 0.34;
+  }
+  40% {
+    transform: translate3d(1px, 1px, 0);
+    opacity: 0.58;
+  }
+  75% {
+    transform: translate3d(0, -1px, 0);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(1px, 0, 0);
+    opacity: 0.5;
+  }
+}
+
+@keyframes forward-tv-distort {
+  0% {
+    transform: translate3d(0, 0, 0) skewX(0deg) scale(1);
+    filter: none;
+  }
+  20% {
+    transform: translate3d(-1px, 0, 0) skewX(-0.06deg) scale(1.001);
+    filter: contrast(1.035) saturate(0.94);
+  }
+  43% {
+    transform: translate3d(1px, -1px, 0) skewX(0.08deg) scale(1.002);
+    filter: contrast(1.05) saturate(0.9);
+  }
+  70% {
+    transform: translate3d(-1px, 1px, 0) skewX(-0.035deg) scale(1.001);
+    filter: contrast(1.025) saturate(0.95);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) skewX(0deg) scale(1);
+    filter: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   1-2. 影片：每 4 次 Card 雪花後，第 5 次 Card 播放並覆蓋整個畫面
+   z-index 110：高於 TV 故障層與 Card；pointer-events:none 讓底下的 Card 關閉按鈕仍可操作。
+--------------------------------------------------------- */
+#randomVideoLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.18);
+  transition:
+    opacity 0.18s linear,
+    visibility 0.18s linear;
+}
+
+#randomVideoLayer.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+#randomEventVideo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.72;
+  filter: grayscale(0.1) saturate(1.1) contrast(1.1);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------
+   2. 鼻型圖片
+--------------------------------------------------------- */
 .next_nose_top {
   position: fixed;
-  bottom: 0; /* 貼齊頁面底部；若想留一點底距可改 */
+  bottom: 0;
   left: 50%;
-  transform: translateX(-50%);
+  z-index: 10;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  z-index: 10;
+  width: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .next_nose_top img {
   display: block;
   max-width: 80%;
-  max-height: 45vh; /* 避免圖片太高超出畫面 */
+  max-height: 45vh;
   width: auto;
   height: auto;
   object-fit: contain;
+  pointer-events: none;
 }
-/*打噴嚏爆發 + 逐步衰減抖動（越來越小） */
+
+/* ---------------------------------------------------------
+   3. 原本畫面震動與鼻子互動動畫
+--------------------------------------------------------- */
 @keyframes sneeze-burst-stage {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -54,7 +296,6 @@ textarea {
   }
 }
 
-/*鼻子爆發 + 衰減顫抖 */
 @keyframes sneeze-burst-nose {
   0% {
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
@@ -83,19 +324,38 @@ textarea {
   animation: sneeze-burst-stage 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-#noseResultImg.is-shaking {
-  animation: sneeze-burst-nose 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+#noseResultImg.is-tiny-shaking {
+  animation: nose-tiny-shake 0.36s ease-in-out;
 }
 
-/* 綠色黏黏噁心感濾鏡隨 sneeze-lv 累積加重 */
+@keyframes nose-tiny-shake {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translate3d(-2px, -1px, 0) rotate(-1.2deg) scale(1.01);
+  }
+  45% {
+    transform: translate3d(2px, 1px, 0) rotate(1.2deg) scale(1.01);
+  }
+  70% {
+    transform: translate3d(-1px, 0, 0) rotate(-0.6deg) scale(1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+/* ---------------------------------------------------------
+   4. 原本累積的綠色黏液濾鏡（0～4 階）
+--------------------------------------------------------- */
 #pixelFilter {
-  --sneeze-lv: 0; /* 0 ~ 4，由 JS 每次打噴嚏累加 */
+  --sneeze-lv: 0;
   position: fixed;
   inset: -20px;
-  pointer-events: none;
-  opacity: 0;
   z-index: 40;
-  /* 柔邊漸層模擬黏液光澤 */
+  opacity: 0;
+  pointer-events: none;
   background-image:
     radial-gradient(
       ellipse 45% 32% at 25% 20%,
@@ -151,7 +411,6 @@ textarea {
       scale(calc(1.01 + var(--sneeze-lv) * 0.012));
   }
   100% {
-    /* 保留黏稠暈眩感，由 JS 定時逐階退掉 */
     opacity: calc(min(0.88, var(--sneeze-lv) * 0.17));
     backdrop-filter: blur(calc(var(--sneeze-lv) * 0.8px))
       hue-rotate(calc(var(--sneeze-lv) * 4.5deg))
@@ -169,16 +428,261 @@ textarea {
   animation: slimy-sick-heavy 1.35s ease-out forwards;
 }
 
-/* 打噴嚏彈出 Card */
+/* ---------------------------------------------------------
+   5. 每次點擊：鼻涕水滴噴射
+--------------------------------------------------------- */
+#mucusFxLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mucus-droplet {
+  position: absolute;
+  width: var(--drop-size);
+  height: var(--drop-height);
+  border: 1px solid rgba(235, 255, 170, 0.8);
+  border-radius: 55% 45% 60% 40% / 38% 38% 62% 62%;
+  background: radial-gradient(
+    ellipse at 30% 22%,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(239, 255, 180, 0.95) 10%,
+    rgba(188, 255, 0, 0.88) 32%,
+    rgba(188, 255, 0, 0.55) 62%,
+    rgba(120, 170, 0, 0.2) 85%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 12px rgba(188, 255, 0, 0.8),
+    0 0 25px rgba(188, 255, 0, 0.45),
+    inset 0 -4px 7px rgba(70, 100, 0, 0.2);
+  opacity: 0;
+  animation: mucus-shoot-strong var(--duration)
+    cubic-bezier(0.12, 0.75, 0.25, 1) forwards;
+}
+
+.mucus-droplet::after {
+  content: "";
+  position: absolute;
+  top: 15%;
+  left: 18%;
+  width: 32%;
+  height: 15%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  filter: blur(1px);
+  transform: rotate(-35deg);
+}
+
+@keyframes mucus-shoot-strong {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.08) rotate(var(--rotation));
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3) rotate(var(--rotation));
+  }
+  65% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%)
+      translate3d(var(--dx), calc(var(--dy) + var(--fall)), 0) scale(0.35)
+      rotate(var(--rotation));
+  }
+}
+
+.mucus-mist {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(226, 255, 110, 0.95);
+  box-shadow: 0 0 12px 4px rgba(188, 255, 0, 0.55);
+  opacity: 0;
+  animation: mucus-mist-shoot var(--duration) ease-out forwards;
+}
+
+@keyframes mucus-mist-shoot {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(var(--dx), var(--dy), 0)
+      scale(0.4);
+  }
+}
+
+/* ---------------------------------------------------------
+   6. Card 開啟期間：TV 雪花、掃描線與暗化
+   注意：Card 不再播放影片，影片只由 randomVideoLayer 隨機播放。
+--------------------------------------------------------- */
+#tvGlitchLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  transition:
+    opacity 0.12s linear,
+    visibility 0.12s linear;
+  mix-blend-mode: normal;
+  background-color: rgba(0, 4, 0, 0.01);
+  background-image:
+    radial-gradient(
+      ellipse at center,
+      rgba(8, 13, 5, 0.02) 0%,
+      rgba(0, 0, 0, 0.01) 56%,
+      rgba(0, 0, 0, 0.01) 100%
+    ),
+    linear-gradient(180deg, rgba(0, 8, 0, 0.08), rgba(0, 0, 0, 0.24));
+}
+
+#tvGlitchLayer.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+#tvStaticCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.3;
+  image-rendering: pixelated;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+#tvGlitchLayer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.62) 0px,
+    rgba(0, 0, 0, 0.62) 2px,
+    rgba(36, 58, 12, 0.16) 2px,
+    rgba(36, 58, 12, 0.16) 3px,
+    transparent 3px,
+    transparent 5px
+  );
+  opacity: 0.66;
+  animation: tv-scanline-roll 0.28s linear infinite;
+  pointer-events: none;
+}
+
+#tvGlitchLayer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(188, 255, 0, 0.1) 0px,
+      rgba(188, 255, 0, 0.1) 1px,
+      transparent 1px,
+      transparent 5px,
+      rgba(42, 52, 38, 0.28) 5px,
+      rgba(42, 52, 38, 0.28) 7px,
+      transparent 7px,
+      transparent 10px
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0 13%,
+      rgba(188, 255, 0, 0.2) 13.2% 13.7%,
+      transparent 14.1% 61%,
+      rgba(65, 78, 54, 0.34) 61.2% 62%,
+      transparent 62.5%
+    );
+  opacity: 0.68;
+  mix-blend-mode: screen;
+  animation: tv-rgb-jump 0.17s steps(2, end) infinite;
+  pointer-events: none;
+}
+
+@keyframes tv-scanline-roll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes tv-rgb-jump {
+  0% {
+    transform: translate3d(-2px, 0, 0);
+    opacity: 0.48;
+  }
+  35% {
+    transform: translate3d(2px, 1px, 0);
+    opacity: 0.9;
+  }
+  70% {
+    transform: translate3d(-1px, -1px, 0);
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(1px, 0, 0);
+    opacity: 0.84;
+  }
+}
+
+body.is-tv-damaged #gameStage {
+  animation: tv-screen-jitter 0.14s steps(2, end) infinite;
+  filter: brightness(0.58) contrast(1.16) saturate(0.42);
+}
+
+@keyframes tv-screen-jitter {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+  50% {
+    transform: translate3d(1px, -1px, 0);
+  }
+  75% {
+    transform: translate3d(2px, 0, 0);
+  }
+  100% {
+    transform: translate3d(-1px, 1px, 0);
+  }
+}
+
+/* ---------------------------------------------------------
+   7. Card：保持在所有全螢幕特效最上方
+--------------------------------------------------------- */
 #sneezeCard {
   position: fixed;
   top: 40%;
   left: 50%;
+  z-index: 100;
   width: min(760px, 90vw);
-  background-color: #000000;
+  background: #000000;
   border: 2px solid #000000;
-  box-sizing: border-box;
-  z-index: 60;
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, -44%) scale(0.92);
@@ -193,33 +697,32 @@ textarea {
   transform: translate(-50%, -50%) scale(1);
 }
 
-/* 上方黑底列與左上角圓形 X 按鈕 */
 .sneeze_card_header {
-  padding: 14px 16px 12px;
-  background-color: #000000;
   display: flex;
   align-items: center;
+  padding: 14px 16px 12px;
+  background: #000000;
 }
 
 .sneeze_card_close {
   position: relative;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background-color: rgba(188, 255, 0, 0.42);
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(188, 255, 0, 0.42);
+  cursor: pointer;
   transition:
     background-color 0.2s ease,
     transform 0.2s ease;
 }
 
 .sneeze_card_close:hover {
-  background-color: #bcff00;
+  background: var(--slime);
   transform: scale(1.08);
 }
 
@@ -227,12 +730,11 @@ textarea {
   transform: scale(0.96);
 }
 
-/* card X，hover */
 .sneeze_card_close-icon {
   position: relative;
+  display: block;
   width: 24px;
   height: 24px;
-  display: block;
 }
 
 .sneeze_card_close-icon::before,
@@ -243,8 +745,8 @@ textarea {
   left: 0;
   width: 100%;
   height: 4px;
-  background-color: #bcff00;
   border-radius: 2px;
+  background: var(--slime);
   transition: background-color 0.2s ease;
 }
 
@@ -258,13 +760,9 @@ textarea {
 
 .sneeze_card_close:hover .sneeze_card_close-icon::before,
 .sneeze_card_close:hover .sneeze_card_close-icon::after {
-  background-color: #000000;
+  background: #000000;
 }
 
-/* 下方綠內容框 */
-/*宣告字型*/
-/* 下方綠內容框 */
-/* 宣告字型（從 css/ 退回上一層再進 font/） */
 @font-face {
   font-family: "CustomSneezeFont";
   src:
@@ -278,7 +776,7 @@ textarea {
 .sneeze_card_body {
   margin: 0 12px 12px;
   padding: 20px 22px 24px;
-  background-color: #bcff00;
+  background: var(--slime);
 }
 
 .sneeze_card_text {
@@ -290,27 +788,30 @@ textarea {
   letter-spacing: 0.02em;
   word-break: break-word;
 }
-/*  Apple 風格快訊通知（淺灰底 + 陰影 + 進退場動畫） */
+
+/* ---------------------------------------------------------
+   8. 右下角系統通知
+--------------------------------------------------------- */
 .system_toast_stack {
   position: fixed;
   right: 24px;
   bottom: 24px;
-  width: min(440px, calc(100vw - 48px));
+  z-index: 50;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 12px;
+  width: min(440px, calc(100vw - 48px));
   pointer-events: none;
-  z-index: 50;
 }
 
 .system_toast {
   width: 100%;
   padding: 20px 24px;
+  overflow: hidden;
+  border: 0;
   border-radius: 16px;
-  /* 淺灰底與柔和 */
-  background-color: rgba(239, 239, 239, 0.7);
-  border: 0px solid rgba(0, 0, 0, 0.5);
+  background: rgba(239, 239, 239, 0.78);
   box-shadow:
     0 12px 24px rgba(0, 0, 0, 0.5),
     0 3px 8px rgba(0, 0, 0, 0.5);
@@ -318,8 +819,6 @@ textarea {
   font-size: clamp(16px, 1.35vw, 20px);
   line-height: 1.5;
   letter-spacing: 0.01em;
-  box-sizing: border-box;
-  overflow: hidden;
   transform-origin: right bottom;
 }
 
@@ -330,6 +829,11 @@ textarea {
 .system_toast.is-leaving {
   pointer-events: none;
   animation: toast-exit 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.system_toast_text {
+  margin: 0;
+  word-break: break-word;
 }
 
 @keyframes toast-enter {
@@ -355,14 +859,10 @@ textarea {
     padding-top: 20px;
     padding-bottom: 20px;
     transform: translate3d(0, 0, 0) scale(1);
-    box-shadow:
-      0 12px 24px rgba(0, 0, 0, 0.22),
-      0 3px 8px rgba(0, 0, 0, 0.12);
   }
   65% {
     opacity: 0;
     transform: translate3d(56px, -6px, 0) scale(0.95);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
   }
   100% {
     opacity: 0;
@@ -375,7 +875,73 @@ textarea {
   }
 }
 
-.system_toast_text {
-  margin: 0;
-  word-break: break-word;
+/* ---------------------------------------------------------
+   9. 小螢幕調整
+--------------------------------------------------------- */
+@media (max-width: 600px) {
+  .system_toast_stack {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+  }
+
+  .system_toast {
+    padding: 14px 16px;
+  }
+
+  #sneezeCard {
+    top: 44%;
+    width: 92vw;
+  }
+
+  .sneeze_card_body {
+    margin: 0 8px 8px;
+    padding: 16px 16px 20px;
+  }
+}
+
+/* 使用者偏好減少動態時，保留暗化效果並停用持續抖動。 */
+@media (prefers-reduced-motion: reduce) {
+  #tvGlitchLayer::before,
+  #tvGlitchLayer::after,
+  body.is-tv-damaged #gameStage {
+    animation: none !important;
+  }
+
+  body.is-tv-damaged #gameStage {
+    filter: brightness(0.72) contrast(1.12) saturate(0.48);
+  }
+
+  #forwardTvGlitchLayer::before,
+  #forwardTvGlitchLayer::after,
+  #gameStage.is-forward-tv-glitch #map,
+  #gameStage.is-shaking,
+  #noseResultImg.is-tiny-shaking {
+    animation: none !important;
+  }
+}
+
+/* Google Maps 載入診斷訊息：只有發生錯誤時才顯示 */
+#mapLoadMessage {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 50%;
+  width: min(560px, calc(100vw - 40px));
+  padding: 18px 22px;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.88);
+  border: 1px solid #bcff00;
+  color: #bcff00;
+  font-family: sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+}
+
+#mapLoadMessage.is-visible {
+  display: block;
 }

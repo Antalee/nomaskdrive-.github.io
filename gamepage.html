@@ -1,27 +1,62 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
     <title>無罩駕駛</title>
     <link rel="stylesheet" href="./css/gamepage.css" />
   </head>
+
   <body>
+    <!-- 原本的累積綠色濾鏡 -->
     <div id="pixelFilter" aria-hidden="true"></div>
-    <div id="gameStage">
-      <div id="map" style="width: 100%; height: 100vh"></div>
+
+    <!-- Google Street View 遊戲畫面 -->
+    <main id="gameStage">
+      <div id="map" aria-label="街景地圖">
+        <div id="mapLoadMessage" role="status" aria-live="polite"></div>
+      </div>
+    </main>
+
+    <!-- Street View 前進時使用的低飽和 TV 雪花圖層 -->
+    <div id="forwardTvGlitchLayer" aria-hidden="true">
+      <canvas id="forwardTvStaticCanvas"></canvas>
     </div>
 
-    <!-- 加上 async，並把 callback=initStreetView 加回網址結尾 -->
-    <script
-      async
-      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCrmEPyrLYMaApE8WJjZc9Ec7mi0ftE8Sk&callback=initStreetView"
-    ></script>
-    <!--key=AIzaSyCrmEPyrLYMaApE8WJjZc9Ec7mi0ftE8Sk金鑰替換&callback=initStreetView不要刪除-->
+    <!-- 每 4 次 Card TV 雪花後，第 5 次 Card 播放影片；影片覆蓋 Card，結束後 Card 重新顯示 -->
+    <div id="randomVideoLayer" aria-hidden="true">
+      <video
+        id="randomEventVideo"
+        src="./video/card-loop.mp4"
+        preload="auto"
+        muted
+        playsinline
+        aria-hidden="true"
+      ></video>
+    </div>
+
+    <!-- 每次點擊前進時使用的鼻涕噴射圖層 -->
+    <div id="mucusFxLayer" aria-hidden="true"></div>
+
+    <!-- 玩家選擇的鼻型圖片 -->
     <div class="next_nose_top">
       <img id="noseResultImg" src="" alt="選中的鼻型" />
     </div>
-    <div id="sneezeCard" class="sneeze_card" role="dialog" aria-modal="false">
+
+    <!-- TV 電視故障圖層：只負責 Card 的雪花、掃描線與故障條紋，不放影片 -->
+    <div id="tvGlitchLayer" aria-hidden="true">
+      <canvas id="tvStaticCanvas"></canvas>
+    </div>
+
+    <!-- 噴嚏提醒 Card -->
+    <section
+      id="sneezeCard"
+      class="sneeze_card"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="sneezeCardText"
+    >
       <div class="sneeze_card_header">
         <button
           type="button"
@@ -32,18 +67,29 @@
           <span class="sneeze_card_close-icon" aria-hidden="true"></span>
         </button>
       </div>
+
       <div class="sneeze_card_body">
         <p id="sneezeCardText" class="sneeze_card_text">
           最近天氣變化，流感大流行，請要去人多的地方一定要戴口罩，以避免感染。外出也多帶一件衣物，以應付天氣變化，特別是老人小孩請自行注意身體狀況
         </p>
       </div>
-    </div>
+    </section>
+
+    <!-- 右下角系統通知 -->
     <div
       id="systemToastStack"
       class="system_toast_stack"
       aria-live="polite"
       aria-relevant="additions"
     ></div>
+
+    <!-- 先載入遊戲 JS，確保 initStreetView 已存在，再載入 Google Maps -->
     <script src="./js/gamepage.js"></script>
+
+    <!-- 請將 YOUR_GOOGLE_MAPS_API_KEY 換成你自己的 API Key。 -->
+    <script
+      async
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCrmEPyrLYMaApE8WJjZc9Ec7mi0ftE8Sk&callback=initStreetView"
+    ></script>
   </body>
 </html>

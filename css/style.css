@@ -116,32 +116,24 @@ body {
   display: grid;
   place-items: center;
   width: min(110vw, 560px);
-  max-height: 360px;
+  height: 220px;
   max-width: calc(100vw - 40px);
-}
-
-.start-logo {
-  display: block;
-  width: min(110vw, 560px);
-  max-height: 360px;
-  max-width: calc(100vw - 40px);
-  object-fit: contain;
 }
 
 .logo-blink-box .start-logo {
-  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   max-width: 100%;
-  max-height: 360px;
+  max-height: 100%;
+  object-fit: contain;
 }
 
-/* 第一張圖：前半段顯示、後半段隱藏 */
 .logo-alt-a {
   animation: logo-swap-a 0.9s steps(1, end) infinite;
 }
 
-/* 第二張圖：前半段隱藏、後半段顯示 */
 .logo-alt-b {
   animation: logo-swap-b 0.9s steps(1, end) infinite;
 }
@@ -167,7 +159,6 @@ body {
     opacity: 1;
   }
 }
-
 /* ==============================
    Button
 ============================== */

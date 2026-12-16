@@ -132,6 +132,7 @@ body {
 
   text-decoration: none;
   letter-spacing: 0.2em;
+  outline: none;
 
   transition:
     background 0.2s ease,
@@ -143,6 +144,10 @@ body {
   color: #000000;
 }
 
+.glow-button:focus,
+.glow-button:focus-visible {
+  outline: none;
+}
 /* ==============================
    TV Glitch Effect
 ============================== */

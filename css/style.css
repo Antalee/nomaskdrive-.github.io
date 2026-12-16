@@ -127,11 +127,8 @@ body {
   margin-top: 12px;
   padding: 12px 30px;
 
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 2px;
-
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+  color: #bcff00;
+  background-color: rgba(188, 255, 0, 0.4);
 
   text-decoration: none;
   letter-spacing: 0.2em;
@@ -142,9 +139,8 @@ body {
 }
 
 .glow-button:hover {
-  background: rgba(255, 255, 255, 0.2);
-
-  box-shadow: 0 0 24px rgba(120, 190, 255, 0.35);
+  background-color: #bcff00;
+  color: #000000;
 }
 
 /* ==============================

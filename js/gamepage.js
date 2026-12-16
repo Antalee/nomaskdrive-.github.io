@@ -126,7 +126,7 @@ let tvAudioStopTimer = null;
 
 // Card 特效輪替：每連續出現 4 次 TV 雪花，第 5 次 Card 改播影片。
 // Card 本身仍由隨機 3～4 次點擊觸發，因此影片會在遊戲流程中自然、非固定時間出現。
-const CARD_SNOWFLAKE_BEFORE_VIDEO = 4;
+const CARD_SNOWFLAKE_BEFORE_VIDEO = 2;
 const RANDOM_VIDEO_FADE_MS = 190; // 配合 CSS 淡出時間，淡出結束前仍視為播放中
 
 let cardSnowflakeCount = 0;

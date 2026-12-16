@@ -977,6 +977,8 @@ const coughList = [
   "./audio/cough_02.mp3",
   "./audio/cough_03.mp3",
   "./audio/cough_04.mp3",
+  "./audio/sneeze_01.mp3",
+  "./audio/sneeze_02.mp3",
 ].map((source) => {
   const audio = new Audio(source);
   audio.preload = "auto";

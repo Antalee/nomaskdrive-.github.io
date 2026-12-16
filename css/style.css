@@ -111,6 +111,62 @@ body {
   font-size: clamp(0.85rem, 2vw, 1rem);
   letter-spacing: 0.12em;
 }
+.logo-blink-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(110vw, 560px);
+  max-height: 360px;
+  max-width: calc(100vw - 40px);
+}
+
+.start-logo {
+  display: block;
+  width: min(110vw, 560px);
+  max-height: 360px;
+  max-width: calc(100vw - 40px);
+  object-fit: contain;
+}
+
+.logo-blink-box .start-logo {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 360px;
+}
+
+/* 第一張圖：前半段顯示、後半段隱藏 */
+.logo-alt-a {
+  animation: logo-swap-a 0.9s steps(1, end) infinite;
+}
+
+/* 第二張圖：前半段隱藏、後半段顯示 */
+.logo-alt-b {
+  animation: logo-swap-b 0.9s steps(1, end) infinite;
+}
+
+@keyframes logo-swap-a {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes logo-swap-b {
+  0%,
+  49.9% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
 
 /* ==============================
    Button

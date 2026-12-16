@@ -27,14 +27,22 @@
       <div class="glitch-overlay" aria-hidden="true"></div>
 
       <section class="start-content">
-        <!-- 將你的標準字圖片放進 assets，並命名為 logo.png -->
-        <img
-          class="start-logo"
-          src="./assets/無罩駕駛LOGO.png"
-          alt="Logo"
-          onerror="this.style.display = 'none'"
-        />
-
+        <!-- 將你的標準字圖片放進 -->
+        <div class="logo-blink-box" aria-label="Logo">
+          <img
+            class="start-logo logo-alt-a"
+            src="./assets/無罩駕駛LOGO.png"
+            alt="Logo"
+            onerror="this.style.display = 'none'"
+          />
+          <img
+            class="start-logo logo-alt-b"
+            src="./img/無罩駕駛LOGO_no.png"
+            alt=""
+            aria-hidden="true"
+            onerror="this.style.display = 'none'"
+          />
+        </div>
         <p class="start-caption">
           經歷SARS、H1N1、Covid-19，不斷有新的變異病毒產生造成數百萬人死亡，而今天輪到你路過這裡
         </p>

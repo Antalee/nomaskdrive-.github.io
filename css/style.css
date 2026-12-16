@@ -131,7 +131,7 @@ body {
 }
 
 .logo-alt-a {
-  animation: logo-swap-a 2.3s steps(1, end) infinite;
+  animation: logo-swap-a 4s steps(1, end) infinite;
 }
 
 .logo-alt-b {
